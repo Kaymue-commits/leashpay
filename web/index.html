@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeashPay · stablecoin budgets for AI agents on QDay Aevum</title>
+  <meta name="description" content="Give an AI agent a tUSD8 budget, not your wallet. Scoped session keys, spend caps, verified payees, owner approvals and a kill switch, on QDay Aevum testnet." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9B%93%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">⛓︎</span> LeashPay <span class="tag">Aevum testnet</span></div>
+    <div class="right">
+      <span id="net" class="pill">connecting…</span>
+      <button id="connect" class="btn primary">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Give your AI agent a stablecoin budget, not your wallet.</h1>
+      <p>A LeashVault holds tUSD8. You hand an agent a session key with an expiry, per-payment and daily caps, a lifetime budget and a list of verified payees. Big payments wait for your approval. One click revokes a key or freezes everything. Every rule is enforced by the contract on QDay Aevum, not by the agent's good behaviour.</p>
+    </section>
+
+    <section class="card vaultbar">
+      <label for="vaultAddr">Vault</label>
+      <input id="vaultAddr" placeholder="0x… LeashVault address" spellcheck="false" />
+      <button id="loadVault" class="btn">Open</button>
+      <select id="myVaults" class="hidden" aria-label="My vaults"></select>
+      <button id="createVault" class="btn" disabled title="Connect a wallet first">Create my vault</button>
+    </section>
+
+    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="agents">Agents</button>
+      <button data-tab="approvals">Approvals <span id="pendingBadge" class="badge hidden">0</span></button>
+      <button data-tab="payees">Payees</button>
+      <button data-tab="invoices">Invoices</button>
+      <button data-tab="activity">Activity</button>
+    </nav>
+
+    <section id="tab-overview" class="tab">
+      <div class="grid3">
+        <div class="card stat"><div class="k">Balance</div><div class="v" id="balance">–</div></div>
+        <div class="card stat"><div class="k">Status</div><div class="v" id="frozen">–</div></div>
+        <div class="card stat"><div class="k">Owner</div><div class="v small mono" id="owner">–</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Kill switch</h3>
+          <p class="muted">Freezing stops every agent key at once. You can still withdraw and review the queue.</p>
+          <button id="freeze" class="btn danger owner-only">Freeze all agents</button>
+          <button id="unfreeze" class="btn owner-only">Unfreeze</button>
+        </div>
+        <div class="card">
+          <h3>Add funds</h3>
+          <p class="muted">Two steps: approve tUSD8, then deposit. Get test tUSD8 at <a href="https://faucet.qday.info/en" target="_blank" rel="noopener">faucet.qday.info</a>.</p>
+          <div class="row"><input id="depAmt" type="number" min="0" step="0.01" placeholder="Amount (tUSD8)" /><button id="deposit" class="btn primary needs-wallet">Deposit</button></div>
+          <div class="row"><input id="wdAmt" type="number" min="0" step="0.01" placeholder="Withdraw (tUSD8)" /><button id="withdraw" class="btn owner-only">Withdraw to me</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-agents" class="tab hidden">
+      <div id="agents"></div>
+      <div class="card">
+        <h3>Grant an agent key</h3>
+        <p class="muted">Paste the agent's public address. It only ever signs payment intents; it never holds your money.</p>
+        <div class="presets">
+          <button class="chip" data-preset="micro">Micro: 0.5 / 1 / 3, review &gt; 0.25, 1 day</button>
+          <button class="chip" data-preset="ops">Ops: 1 / 2 / 5, review &gt; 0.5, 7 days</button>
+          <button class="chip" data-preset="vendor">Vendor run: 5 / 10 / 30, review &gt; 3, 30 days</button>
+        </div>
+        <div class="form">
+          <label>Agent address<input id="gKey" placeholder="0x…" spellcheck="false" /></label>
+          <label>Label<input id="gLabel" placeholder="payables-agent" /></label>
+          <label>Per payment ≤<input id="gTx" type="number" step="0.01" /></label>
+          <label>Per day ≤<input id="gDay" type="number" step="0.01" /></label>
+          <label>Lifetime budget ≤<input id="gTotal" type="number" step="0.01" /></label>
+          <label>Ask me above<input id="gReview" type="number" step="0.01" /></label>
+          <label>Expires in (days)<input id="gDays" type="number" min="1" max="90" value="7" /></label>
+          <label class="check"><input id="gRestrict" type="checkbox" /> Only payees I allowlist for this agent</label>
+        </div>
+        <button id="grant" class="btn primary owner-only">Grant key</button>
+      </div>
+    </section>
+
+    <section id="tab-approvals" class="tab hidden">
+      <div id="pending"></div>
+    </section>
+
+    <section id="tab-payees" class="tab hidden">
+      <div class="grid2">
+        <div class="card">
+          <h3>Verified payees</h3>
+          <div id="payees" class="list"></div>
+        </div>
+        <div class="card">
+          <h3>Verify a payee</h3>
+          <p class="muted">Confirmation of Payee: record which business owns an address. Agents can only pay verified payees.</p>
+          <label>Address<input id="pAddr" placeholder="0x…" spellcheck="false" /></label>
+          <label>Registered name<input id="pName" placeholder="Acme Cloud Ltd" /></label>
+          <button id="verify" class="btn primary owner-only">Verify</button>
+          <hr />
+          <h3>Check before you pay</h3>
+          <label>Address<input id="cAddr" placeholder="0x…" spellcheck="false" /></label>
+          <label>Name on the invoice<input id="cName" /></label>
+          <button id="cop" class="btn">Check</button>
+          <div id="copResult" class="cop"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-invoices" class="tab hidden">
+      <div class="grid2">
+        <div class="card">
+          <h3>Invoices to this vault</h3>
+          <div id="invoices" class="list"></div>
+        </div>
+        <div class="card">
+          <h3>Bill this vault (merchant)</h3>
+          <p class="muted">Your connected address becomes the payee. The agent pays the exact amount you set.</p>
+          <label>Amount (tUSD8)<input id="iAmt" type="number" step="0.01" /></label>
+          <label>Memo<input id="iMemo" maxlength="280" placeholder="INV-1004 API usage, December" /></label>
+          <button id="invoice" class="btn primary needs-wallet">Issue invoice</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-activity" class="tab hidden">
+      <div class="card"><div id="activity" class="list"></div></div>
+    </section>
+
+    <footer>
+      <span>QDay Aevum testnet · chain 44005 · test tokens only.</span>
+      <a id="repoLink" href="https://github.com/Kaymue-commits/leashpay" target="_blank" rel="noopener">Source</a>
+      <a href="https://explorer-test.qday.info" target="_blank" rel="noopener">Explorer</a>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

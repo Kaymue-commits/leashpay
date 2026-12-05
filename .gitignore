@@ -1,0 +1,11 @@
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/440050/
+contracts/broadcast/*/31337/
+node_modules/
+.env
+.env.*
+!.env.example
+*.key
+*secrets*/
+agent/.state.json

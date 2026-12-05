@@ -1,0 +1,21 @@
+# Copy to .github/workflows/ci.yml to enable GitHub Actions (kept here because the push token lacks the `workflow` scope).
+name: ci
+on: [push, pull_request]
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: cd contracts && forge build && node ../tools/check-shanghai.mjs out
+      - run: cd contracts && forge test --no-match-path 'test/fork/*' -vv
+      - run: cd contracts && forge test --match-path 'test/fork/*' --fork-url https://rpc-test.qday.info -vv
+        continue-on-error: true # public RPC can be flaky in CI
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd agent && npm ci && npm test

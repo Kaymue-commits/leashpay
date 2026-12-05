@@ -1,0 +1,17 @@
+{
+  "name": "leashpay-agent",
+  "version": "0.1.0",
+  "description": "LeashPay CLI, autonomous agent and on-chain demo for QDay Aevum testnet",
+  "scripts": {
+    "agent": "node src/agent.mjs",
+    "cli": "node src/cli.mjs",
+    "demo": "node src/demo.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "viem": "^2.58.10"
+  },
+  "private": true
+}

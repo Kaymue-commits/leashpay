@@ -1,0 +1,17 @@
+{
+  "chainId": 44005,
+  "invoiceBook": "0xc98025e3b2106e4589fc0151d2890638fab5433e",
+  "factory": "0x8d28f8c01be055bb9b862a1e624730e81b097390",
+  "deployTx": {
+    "InvoiceBook": "0xb5fcda33696ccb1f679d17ea5bd82b510e412323670dcedf1a1c787e4c876996",
+    "LeashFactory": "0x3a0b49d4de768a138aa4597697182d879abca90587d79bd3d763cbb83db723c2"
+  },
+  "deployBlock": 5176152,
+  "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "demoVault": "0xe3562a30053b4C3B931275FDA21E90b700f8C18A",
+  "demoOwner": "0x8D3e01e3C61735D04D834f165F0837D19Ed0676A",
+  "demoAgent": "0x55eE56fE976051B7e9B18D98c854ED3e6007e1B8",
+  "demoMerchant": "0x50F1eFAdE5aC332196eBf38Ba8e75390D8BC3552",
+  "demoStranger": "0x6322052C18213E4D2E9f11c92dBbD966E08B1d4A",
+  "demoFromBlock": 5176164
+}

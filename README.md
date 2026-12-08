@@ -90,9 +90,9 @@ See [`deployments/aevum.json`](deployments/aevum.json) and [`docs/DEMO_RUN.md`](
 | | Address |
 |---|---|
 | tUSD8 (official) | [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
-| InvoiceBook | _pending testnet deployment_ |
-| LeashFactory | _pending testnet deployment_ |
-| Demo LeashVault | _pending testnet deployment_ |
+| InvoiceBook | [`0xc98025e3b2106e4589fc0151d2890638fab5433e`](https://explorer-test.qday.info/address/0xc98025e3b2106e4589fc0151d2890638fab5433e) |
+| LeashFactory | [`0x8d28f8c01be055bb9b862a1e624730e81b097390`](https://explorer-test.qday.info/address/0x8d28f8c01be055bb9b862a1e624730e81b097390) |
+| Demo LeashVault | [`0xe3562a30053b4C3B931275FDA21E90b700f8C18A`](https://explorer-test.qday.info/address/0xe3562a30053b4C3B931275FDA21E90b700f8C18A) |
 
 **Source verification:** the Aevum explorer's verifier is not working yet according to the official starter kit, so the exact source is this repository at the tagged commit listed in `docs/DEMO_RUN.md`. When the verifier is back:
 

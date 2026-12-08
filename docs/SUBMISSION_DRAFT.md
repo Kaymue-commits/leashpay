@@ -1,6 +1,6 @@
 # DoraHacks BUIDL submission draft — Aevum Builder Challenge #1
 
-> DRAFT for Jin to review. Not submitted. Fill the `TODO` items after the testnet run and demo video.
+> DRAFT for Jin to review. Not submitted. Testnet deployment and demo run done 2026-12-08 (Beijing time); only the demo video is still TODO (the rules require a live deployment; the top 5 present live on 12-15).
 
 **BUIDL name:** LeashPay
 
@@ -42,15 +42,18 @@ Contracts deployed on Aevum testnet (chain 44005) using the official tUSD8 (`0x4
 
 ## On-chain proof (Aevum testnet)
 
-- InvoiceBook: TODO
-- LeashFactory: TODO
-- Demo vault: TODO
+All three contracts are source-verified on the Aevum explorer.
+
+
+- InvoiceBook: `0xc98025e3b2106e4589fc0151d2890638fab5433e` — https://explorer-test.qday.info/address/0xc98025e3b2106e4589fc0151d2890638fab5433e
+- LeashFactory: `0x8d28f8c01be055bb9b862a1e624730e81b097390` — https://explorer-test.qday.info/address/0x8d28f8c01be055bb9b862a1e624730e81b097390
+- Demo vault (LeashVault): `0xe3562a30053b4C3B931275FDA21E90b700f8C18A` — https://explorer-test.qday.info/address/0xe3562a30053b4C3B931275FDA21E90b700f8C18A
 - Full step-by-step run with tx hashes: https://github.com/Kaymue-commits/leashpay/blob/main/docs/DEMO_RUN.md
-  - routine invoice auto-paid by the agent (gasless intent): TODO tx
-  - large invoice queued → owner approved: TODO tx
-  - prompt-injected invoice: agent skips; forced attempt refused on-chain with `OverPerTxCap`: TODO tx
-  - unverified issuer refused with `PayeeNotVerified`: TODO tx
-  - frozen vault refused with `VaultPaused`; revoked key refused with `SessionIsRevoked`: TODO tx
+  - routine invoice #1 auto-paid by the agent (gasless intent): https://explorer-test.qday.info/tx/0x2480e4a2fca646aa67c7c371072f209e89200221943176c9faf3f134374aa318
+  - large invoice #2 queued https://explorer-test.qday.info/tx/0x5abebda77f0a2fd007976b3375537bd8b9ea448eebd798ec44ddc472df505cf4 → owner approved https://explorer-test.qday.info/tx/0xda53b7fb159ef8dc3de90602b5c1964e8fa71de81ef07f6d34ec098c74b9891d
+  - prompt-injected invoice: agent skips; forced attempt refused on-chain with `OverPerTxCap`: https://explorer-test.qday.info/tx/0x1399cd215477812e313ff5e2a51f9d3c01b416e676517f7f0409b72a890c2ff8
+  - unverified issuer refused with `PayeeNotVerified`: https://explorer-test.qday.info/tx/0xfcce918f818f4929a771b91b4185b187ebf225b30df29a8089c8f5a2a6bec3b5
+  - frozen vault refused with `VaultPaused` https://explorer-test.qday.info/tx/0x8a773d1ba82c138c7e05a957ad89955b89d0389ed874f9e0a48e939c5cf5656b; revoked key refused with `SessionIsRevoked` https://explorer-test.qday.info/tx/0xa9a41c1e76b13cbcd1359e8a6041ee580c82d3ee9e075d72924ea8c235c3890b; re-enabled agent pays again https://explorer-test.qday.info/tx/0x1f5d618afe89b4f477cbccb57cf3797dfb8e2619cb42aa5c62e918941b818261
 
 ## Architecture
 

@@ -120,8 +120,8 @@ const tryDirect = async (title) => {
   const reason = reason32("direct-api-bill");
   const { deadline, signature } = await signPayIntent(agent, vault, merchant.address, small, reason);
   try {
-    await send(ow, { address: vault, abi: vaultAbi, functionName: "payBySig", args: [agent.address, merchant.address, small, reason, deadline, signature], label: title });
-    rec(`${title}: sent`, null);
+    const ok = await send(ow, { address: vault, abi: vaultAbi, functionName: "payBySig", args: [agent.address, merchant.address, small, reason, deadline, signature], label: title });
+    rec(`${title}: sent`, ok);
   } catch (e) {
     const x = explain(e);
     console.log(`  refused (simulation): ${x.name} — ${x.message}`);

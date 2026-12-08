@@ -94,12 +94,13 @@ See [`deployments/aevum.json`](deployments/aevum.json) and [`docs/DEMO_RUN.md`](
 | LeashFactory | [`0x8d28f8c01be055bb9b862a1e624730e81b097390`](https://explorer-test.qday.info/address/0x8d28f8c01be055bb9b862a1e624730e81b097390) |
 | Demo LeashVault | [`0xe3562a30053b4C3B931275FDA21E90b700f8C18A`](https://explorer-test.qday.info/address/0xe3562a30053b4C3B931275FDA21E90b700f8C18A) |
 
-**Source verification:** the Aevum explorer's verifier is not working yet according to the official starter kit, so the exact source is this repository at the tagged commit listed in `docs/DEMO_RUN.md`. When the verifier is back:
+**Source verification:** InvoiceBook, LeashFactory and the demo LeashVault are source-verified on the Aevum Blockscout explorer (verified 2026-12-08 with `forge verify-contract --verifier blockscout`). To verify your own deployment:
 
 ```bash
 cd contracts
 forge verify-contract <address> src/LeashFactory.sol:LeashFactory --chain-id 44005 \
-  --verifier blockscout --verifier-url https://explorer-test.qday.info/api/
+  --verifier blockscout --verifier-url https://explorer-test.qday.info/api/ \
+  --constructor-args $(cast abi-encode "c(address,address)" <tUSD8> <InvoiceBook>)
 ```
 
 ## Run it yourself
@@ -218,7 +219,6 @@ The dashboard was also driven headlessly (Chrome) against a local Aevum fork: fr
 
 ## Known constraints
 
-- Explorer source verification is unavailable on Aevum right now (starter kit note); source is pinned by commit instead.
 - One token per vault (tUSD8). Daily windows are rolling from the first payment after the previous window ended, not calendar days.
 - The relayer in the demo is the owner's key. A production relayer needs rate limits and its own small gas wallet.
 - Session keys are ECDSA (secp256k1) today, like every EVM wallet.
